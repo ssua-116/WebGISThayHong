@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+        <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+  <div id="container">
+    <div id="sidebar">
+      <!-- Bộ lọc chọn năm + khoảng cách + độ cao -->
+<div style="display: flex; flex-direction: column; gap: 10px;">
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+    <!-- Chọn năm -->
+    <div>
+      <label for="yearSelect"><strong>Chọn năm:</strong></label><br>
+      <select id="yearSelect">
+        <option value="2025" selected>-- 2025 --</option>
+        <option value="2030">-- 2030 --</option>
+        <option value="2050">-- 2050 --</option>
+      </select>
+    </div>
+
+    <!-- Lọc khoảng cách tới biển -->
+    <div>
+      <label for="distanceRange"><strong>  Khoảng cách từ trạm tới biển (km) :</strong> <span id="distanceValue">500</span></label><br>
+      <input type="range" id="distanceRange" min="0" max="500" value="500" />
+    </div>
+
+    <!-- Lọc độ cao -->
+    <div>
+      <label><strong>Độ cao (m):</strong> từ <span id="elevationMinValue">0</span> đến <span id="elevationMaxValue">3500</span></label><br>
+      <input type="range" id="elevationMin" min="0" max="3500" value="0" />
+      <input type="range" id="elevationMax" min="0" max="3500" value="3500" />
+    </div>
+  </div>
+</div>
+
+
+      <h3>Chọn tỉnh</h3>
+      <div style="display: flex; gap: 6px; margin-bottom: 10px;">
+        <select id="provinceSelect" style="flex: 1"></select>
+        <input type="text" id="stationIdInput" placeholder="Nhập ID trạm..." style="width: 100px;" />
+        <button onclick="zoomToStationByInput()">Tìm</button>
+      </div>
+
+      <div id="stationInfo">
+        <strong>Thông tin trạm:</strong>
+        <div id="stationInfoContent"></div>
+      </div>
+
+      <div id="stationGrid"></div>
+    </div>
+
+    <div id="map"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="js.js"></script>
+    <script src="scripts/hienthibando.js"></script>
+    <script src="scripts/loadcsvtheokhoangcachvadocao.js"></script>
+    <script src="scripts/chontinh_tram.js"></script>
+    <script src="scripts/loadcsvtheonam.js"></script>
+    <script>  
+        document.getElementById('yearSelect').value = '2025';
+        document.getElementById('yearSelect').dispatchEvent(new Event('change'));
+    </script>
+    </body>
+</html>
